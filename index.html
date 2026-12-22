@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Fathy — online stores &amp; browser tools</title>
+<meta name="description" content="Ali Fathy builds online stores and browser tools. Three storefronts and a gallery of fifty browser extensions.">
+<meta property="og:title" content="Ali Fathy — online stores &amp; browser tools">
+<meta property="og:description" content="Three storefronts, each with its own brand, and a gallery of fifty browser extensions.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141210'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23f3f1ec' text-anchor='middle'%3EAF%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f3f1ec;
+    --ink:#141210;
+    --muted:#6d665d;
+    --line:#ded8cd;
+    --card:#fffdfa;
+    --accent:#b4462b;
+  }
+  @font-face{font-family:'Instrument';src:url('assets/fonts/instrument-serif.ttf') format('truetype');font-weight:400;font-display:swap}
+  @font-face{font-family:'Inter';src:url('assets/fonts/inter-var.ttf') format('truetype');font-weight:100 900;font-display:swap}
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font:400 16px/1.55 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  html[dir="rtl"] body{
+    font-family:system-ui,'Segoe UI',Tahoma,'Noto Sans Arabic',sans-serif;
+    line-height:1.75;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .mark{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+  .mark b{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--ink);border-radius:50%;font-family:'Instrument',Georgia,serif;font-size:14px;font-weight:400;letter-spacing:0}
+  .lang{
+    appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);
+    font:inherit;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    padding:7px 14px;border-radius:999px;cursor:pointer;transition:background .18s,border-color .18s;
+  }
+  .lang:hover{background:#eae5db;border-color:#cfc7b8}
+
+  /* hero */
+  header{padding:44px 0 0}
+  .eyebrow{margin:0 0 18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  h1{
+    margin:0;font-family:'Instrument',Georgia,'Times New Roman',serif;font-weight:400;
+    font-size:clamp(46px,13.5vw,104px);line-height:.94;letter-spacing:-.02em;
+  }
+  html[dir="rtl"] h1{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;font-weight:700;line-height:1.15;letter-spacing:0;font-size:clamp(38px,11vw,80px)}
+  .lede{margin:22px 0 0;font-size:clamp(19px,4.6vw,26px);line-height:1.35;max-width:22ch;font-weight:500}
+  .sub{margin:16px 0 0;max-width:52ch;color:var(--muted);font-size:15px}
+  .rule{height:1px;background:var(--line);margin:38px 0 0}
+
+  /* grid */
+  .grid{display:grid;grid-template-columns:1fr;gap:22px;padding:28px 0 8px}
+  @media(min-width:720px){ .grid{grid-template-columns:1fr 1fr;gap:26px} }
+
+  .card{
+    display:flex;flex-direction:column;background:var(--card);
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  }
+  .card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(20,18,16,.45);border-color:#cdc5b6}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .shot{position:relative;aspect-ratio:16/10;background:#e8e4dc;overflow:hidden;border-bottom:1px solid var(--line)}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .kicker{display:flex;align-items:center;gap:8px;margin:0;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .kicker span{color:var(--accent);font-weight:600}
+  .card h2{margin:0;font-family:'Instrument',Georgia,serif;font-weight:400;font-size:26px;letter-spacing:-.01em;line-height:1.1}
+  html[dir="rtl"] .card h2{font-family:inherit;font-weight:700;font-size:23px}
+  .desc{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+  .go{margin-top:auto;padding-top:12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;font-weight:600}
+  .go i{font-style:normal;transition:transform .2s ease}
+  .card:hover .go i{transform:translateX(4px)}
+  html[dir="rtl"] .go i{transform:scaleX(-1)}
+  html[dir="rtl"] .card:hover .go i{transform:scaleX(-1) translateX(4px)}
+
+  footer{border-top:1px solid var(--line);margin-top:34px;padding:24px 0 40px;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+  footer p{margin:0;max-width:60ch}
+  footer .sig{font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top">
+    <span class="mark"><b>AF</b><span data-en="Portfolio" data-ar="أعمال">Portfolio</span></span>
+    <button class="lang" id="lang" type="button" aria-label="التبديل للعربية">العربية</button>
+  </div>
+
+  <header>
+    <p class="eyebrow" data-en="2026 — selected work" data-ar="٢٠٢٦ — أعمال مختارة">2026 — selected work</p>
+    <h1 data-en="Ali Fathy" data-ar="علي فتحي">Ali Fathy</h1>
+    <p class="lede" data-en="I build online stores and browser tools." data-ar="ببني متاجر أونلاين وأدوات للمتصفح.">I build online stores and browser tools.</p>
+    <p class="sub" data-en="Three storefronts, each with its own brand and design language, and a gallery of fifty browser extensions." data-ar="ثلاث متاجر، كل واحد ببراند وشكل مختلف، ومعاهم جاليري فيه خمسين إكستنشن للمتصفح.">Three storefronts, each with its own brand and design language, and a gallery of fifty browser extensions.</p>
+    <div class="rule"></div>
+  </header>
+
+  <main class="grid">
+
+    <a class="card" href="https://alifathy20071010-eng.github.io/forma-store/">
+      <div class="shot"><img src="assets/shots/forma.jpg" alt="FORMA storefront home page" width="1440" height="900"></div>
+      <div class="body">
+        <p class="kicker"><span>01</span><span data-en="Storefront · Prints &amp; objects" data-ar="متجر · طبعات وقطع" style="color:var(--muted);font-weight:400">Storefront · Prints &amp; objects</span></p>
+        <h2>FORMA</h2>
+        <p class="desc" data-en="An editorial store for framed prints and studio ceramics: product pages, cart drawer and checkout, in a warm print-catalogue look." data-ar="متجر بطابع تحريري لطبعات فنية وخزف: صفحات منتج، شنطة، وشيك أوت، بشكل كتالوج مطبوع دافي.">An editorial store for framed prints and studio ceramics: product pages, cart drawer and checkout, in a warm print-catalogue look.</p>
+        <span class="go"><span data-en="Visit site" data-ar="زور الموقع">Visit site</span><i aria-hidden="true">→</i></span>
+      </div>
+    </a>
+
+    <a class="card" href="https://alifathy20071010-eng.github.io/offcut-store/">
+      <div class="shot"><img src="assets/shots/offcut.jpg" alt="OFFCUT storefront home page" width="1440" height="900" loading="lazy"></div>
+      <div class="body">
+        <p class="kicker"><span>02</span><span data-en="Storefront · Streetwear" data-ar="متجر · ملابس" style="color:var(--muted);font-weight:400">Storefront · Streetwear</span></p>
+        <h2>OFFCUT</h2>
+        <p class="desc" data-en="Small-batch streetwear with size and colour variants, drop banners, and a cart that keeps its state between visits." data-ar="ملابس بكميات صغيرة، سايز ولون بفرق سعر، بانرات دروب، وشنطة بتفضل محفوظة بين الزيارات.">Small-batch streetwear with size and colour variants, drop banners, and a cart that keeps its state between visits.</p>
+        <span class="go"><span data-en="Visit site" data-ar="زور الموقع">Visit site</span><i aria-hidden="true">→</i></span>
+      </div>
+    </a>
+
+    <a class="card" href="https://alifathy20071010-eng.github.io/tolerance-store/">
+      <div class="shot"><img src="assets/shots/tolerance.jpg" alt="TOLERANCE storefront home page" width="1440" height="900" loading="lazy"></div>
+      <div class="body">
+        <p class="kicker"><span>03</span><span data-en="Storefront · Precision tools" data-ar="متجر · أدوات" style="color:var(--muted);font-weight:400">Storefront · Precision tools</span></p>
+        <h2>TOLERANCE</h2>
+        <p class="desc" data-en="A hand-tool catalogue built like a datasheet: SKUs, spec tables, and variant pricing on every product page." data-ar="كتالوج أدوات بشكل ورقة مواصفات: SKU لكل قطعة، جداول مواصفات، وسعر بيتغير حسب المقاس.">A hand-tool catalogue built like a datasheet: SKUs, spec tables, and variant pricing on every product page.</p>
+        <span class="go"><span data-en="Visit site" data-ar="زور الموقع">Visit site</span><i aria-hidden="true">→</i></span>
+      </div>
+    </a>
+
+    <a class="card" href="https://alifathy20071010-eng.github.io/extensions-gallery/">
+      <div class="shot"><img src="assets/shots/extensions.jpg" alt="Extensions gallery home page" width="1440" height="900" loading="lazy"></div>
+      <div class="body">
+        <p class="kicker"><span>04</span><span data-en="Browser tools · 50 extensions" data-ar="أدوات متصفح · ٥٠ إكستنشن" style="color:var(--muted);font-weight:400">Browser tools · 50 extensions</span></p>
+        <h2>Extensions Gallery</h2>
+        <p class="desc" data-en="Fifty Chrome extensions in one browsable gallery, each with its own page, screenshots and install steps." data-ar="خمسين إكستنشن كروم في جاليري واحد، لكل واحد صفحة وصور وخطوات تنزيل.">Fifty Chrome extensions in one browsable gallery, each with its own page, screenshots and install steps.</p>
+        <span class="go"><span data-en="Visit site" data-ar="زور الموقع">Visit site</span><i aria-hidden="true">→</i></span>
+      </div>
+    </a>
+
+  </main>
+
+  <footer>
+    <p data-en="The three storefronts are working demos: browsing, cart and checkout all run in the browser, and no real orders are placed." data-ar="المتاجر الثلاثة ديمو شغال: التصفح والشنطة والشيك أوت كله بيشتغل في المتصفح، ومفيش أوردرات حقيقية بتتحط.">The three storefronts are working demos: browsing, cart and checkout all run in the browser, and no real orders are placed.</p>
+    <span class="sig">Ali Fathy · 2026</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('lang');
+  function apply(l){
+    document.documentElement.lang=l;
+    document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      var v=el.getAttribute('data-'+l);
+      if(v!==null) el.innerHTML=v;
+    });
+    btn.textContent=(l==='ar')?'English':'العربية';
+    btn.setAttribute('aria-label',(l==='ar')?'Switch to English':'التبديل للعربية');
+  }
+  var saved=null;
+  try{saved=localStorage.getItem('af-lang');}catch(e){}
+  if(/[?&]lang=ar\b/.test(location.search)) saved='ar';
+  if(/[?&]lang=en\b/.test(location.search)) saved='en';
+  if(saved==='ar') apply('ar');
+  btn.addEventListener('click',function(){
+    var next=(document.documentElement.lang==='ar')?'en':'ar';
+    apply(next);
+    try{localStorage.setItem('af-lang',next);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
