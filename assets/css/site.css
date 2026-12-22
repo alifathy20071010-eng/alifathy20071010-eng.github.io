@@ -128,7 +128,7 @@ html[lang="ar"] .hero h1{font-family:var(--arabic);font-weight:700;line-height:1
 .btn{
   display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;
   font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;
-  border:1px solid var(--line-strong);transition:background .35s var(--ease),color .35s,border-color .35s,transform .35s
+  border:1px solid var(--line-strong);white-space:nowrap;transition:background .35s var(--ease),color .35s,border-color .35s,transform .35s
 }
 html[lang="ar"] .btn{letter-spacing:.02em;text-transform:none;font-size:13px}
 .btn:hover{background:var(--ink);color:#100d0a;border-color:var(--ink);transform:translateY(-1px)}
