@@ -36,7 +36,7 @@
   var bar = document.getElementById('progress');
   function onScroll() {
     var y = window.pageYOffset || root.scrollTop;
-    if (header) header.classList.toggle('scrolled', y > 30);
+    if (header) header.classList.toggle('scrolled', y > 8);
     if (bar) {
       var h = document.body.scrollHeight - window.innerHeight;
       bar.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
